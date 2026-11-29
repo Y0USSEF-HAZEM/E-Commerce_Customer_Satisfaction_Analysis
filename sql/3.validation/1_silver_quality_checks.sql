@@ -42,77 +42,67 @@ FROM silver.customers
 WHERE customer_city != TRIM(customer_city)
 
 -- =================================================================
--- silver.order_reviews
+-- silver.sellers
 -- =================================================================
 
 -- Check Row Count
 -- Expectation: Equal
 SELECT
 COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.order_reviews) AS bronze_rows
-FROM silver.order_reviews
+(SELECT COUNT(*) FROM bronze.sellers) AS bronze_rows
+FROM silver.sellers
 
--- Check for Duplicates or Nulls in Composed Key
+-- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-review_id,
-order_id,
+seller_id,
 COUNT(*) AS count
-FROM silver.order_reviews
-GROUP BY review_id, order_id
+FROM silver.sellers
+GROUP BY seller_id
 HAVING COUNT(*) > 1
-OR review_id IS NULL OR order_id IS NULL
+OR seller_id IS NULL
 
--- Check for review_score Values
+-- Check for unnecessary Spaces
 -- Expectation: No Results
 SELECT
 *
-FROM silver.order_reviews
-WHERE review_score NOT IN(1,2,3,4,5)
-OR review_score IS NULL
-
--- Check for the dates Consistency
--- Expectation: No Results
-SELECT
-*
-FROM silver.order_reviews
-WHERE review_creation_date > review_answer_timestamp
+FROM silver.sellers
+WHERE seller_city != TRIM(seller_city)
 
 -- =================================================================
--- silver.order_items
+-- silver.products
 -- =================================================================
 
 -- Check Row Count
 -- Expectation: Equal
 SELECT
 COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.order_items) AS bronze_rows
-FROM silver.order_items
+(SELECT COUNT(*) FROM bronze.products) AS bronze_rows
+FROM silver.products
 
--- Check for Duplicates or Nulls in Composed Key
+-- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-order_id,
-order_item_id,
+product_id,
 COUNT(*) AS count
-FROM silver.order_items
-GROUP BY order_id, order_item_id
+FROM silver.products
+GROUP BY product_id
 HAVING COUNT(*) > 1
-OR order_id IS NULL OR order_item_id IS NULL
+OR product_id IS NULL
 
--- Check for currency values
+-- Check for unnecessary Spaces
 -- Expectation: No Results
 SELECT
 *
-FROM silver.order_items
-WHERE price <= 0 
-OR price IS NULL
+FROM silver.products
+WHERE product_category_name != TRIM(product_category_name)
 
+-- Check for Negative values
 -- Expectation: No Results
 SELECT
 *
-FROM silver.order_items
-WHERE freight_value < 0
+FROM silver.products
+WHERE product_weight_g <= 0 OR product_length_cm <= 0 OR product_height_cm <= 0 OR product_width_cm <= 0 
 
 -- =================================================================
 -- silver.orders
@@ -164,64 +154,73 @@ FROM silver.orders
 WHERE order_estimated_delivery_date < CAST(order_purchase_timestamp AS DATE)
 
 -- =================================================================
--- silver.products
+-- silver.order_items
 -- =================================================================
 
 -- Check Row Count
 -- Expectation: Equal
 SELECT
 COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.products) AS bronze_rows
-FROM silver.products
+(SELECT COUNT(*) FROM bronze.order_items) AS bronze_rows
+FROM silver.order_items
 
--- Check for Duplicates or Nulls in Primary Key
+-- Check for Duplicates or Nulls in Composed Key
 -- Expectation: No Results
 SELECT
-product_id,
+order_id,
+order_item_id,
 COUNT(*) AS count
-FROM silver.products
-GROUP BY product_id
+FROM silver.order_items
+GROUP BY order_id, order_item_id
 HAVING COUNT(*) > 1
-OR product_id IS NULL
+OR order_id IS NULL OR order_item_id IS NULL
 
--- Check for unnecessary Spaces
+-- Check for currency values
 -- Expectation: No Results
 SELECT
 *
-FROM silver.products
-WHERE product_category_name != TRIM(product_category_name)
+FROM silver.order_items
+WHERE price <= 0 
+OR price IS NULL
 
--- Check for Negative values
 -- Expectation: No Results
 SELECT
 *
-FROM silver.products
-WHERE product_weight_g <= 0 OR product_length_cm <= 0 OR product_height_cm <= 0 OR product_width_cm <= 0 
+FROM silver.order_items
+WHERE freight_value < 0
 
 -- =================================================================
--- silver.sellers
+-- silver.order_reviews
 -- =================================================================
 
 -- Check Row Count
--- Expectation: Equal
+-- Expectation: silver 97,621 rows, bronze 99,224 rows
 SELECT
 COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.sellers) AS bronze_rows
-FROM silver.sellers
+(SELECT COUNT(*) FROM bronze.order_reviews) AS bronze_rows
+FROM silver.order_reviews
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-seller_id,
+review_id,
 COUNT(*) AS count
-FROM silver.sellers
-GROUP BY seller_id
+FROM silver.order_reviews
+GROUP BY review_id
 HAVING COUNT(*) > 1
-OR seller_id IS NULL
+OR review_id IS NULL
 
--- Check for unnecessary Spaces
+-- Check for review_score Values
 -- Expectation: No Results
 SELECT
 *
-FROM silver.sellers
-WHERE seller_city != TRIM(seller_city)
+FROM silver.order_reviews
+WHERE review_score NOT IN(1,2,3,4,5)
+OR review_score IS NULL
+
+-- Check for Invalid Dates (Review Creation > Review Answer)
+-- Expectation: No Results
+SELECT
+*
+FROM silver.order_reviews
+WHERE review_creation_date > review_answer_timestamp
