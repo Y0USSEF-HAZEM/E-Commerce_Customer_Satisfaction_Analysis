@@ -10,8 +10,6 @@
 
 -- Notes:
 -- "No Results" indicates that the check passed.
--- Queries with specified expected row counts are used to review
--- known source conditions rather than identify failed checks.
 
 -- =================================================================
 -- silver.customers
@@ -20,15 +18,15 @@
 -- Check Row Count
 -- Expectation: Equal
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.customers) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.customers) AS bronze_rows
 FROM silver.customers
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-customer_id,
-COUNT(*) AS count
+	customer_id,
+	COUNT(*) AS count
 FROM silver.customers
 GROUP BY customer_id
 HAVING COUNT(*) > 1
@@ -48,15 +46,15 @@ WHERE customer_city != TRIM(customer_city)
 -- Check Row Count
 -- Expectation: Equal
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.sellers) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.sellers) AS bronze_rows
 FROM silver.sellers
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-seller_id,
-COUNT(*) AS count
+	seller_id,
+	COUNT(*) AS count
 FROM silver.sellers
 GROUP BY seller_id
 HAVING COUNT(*) > 1
@@ -76,15 +74,15 @@ WHERE seller_city != TRIM(seller_city)
 -- Check Row Count
 -- Expectation: Equal
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.products) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.products) AS bronze_rows
 FROM silver.products
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-product_id,
-COUNT(*) AS count
+	product_id,
+	COUNT(*) AS count
 FROM silver.products
 GROUP BY product_id
 HAVING COUNT(*) > 1
@@ -102,7 +100,10 @@ WHERE product_category_name != TRIM(product_category_name)
 SELECT
 *
 FROM silver.products
-WHERE product_weight_g <= 0 OR product_length_cm <= 0 OR product_height_cm <= 0 OR product_width_cm <= 0 
+WHERE product_weight_g <= 0
+OR product_length_cm <= 0
+OR product_height_cm <= 0
+OR product_width_cm <= 0 
 
 -- =================================================================
 -- silver.orders
@@ -111,15 +112,15 @@ WHERE product_weight_g <= 0 OR product_length_cm <= 0 OR product_height_cm <= 0 
 -- Check Row Count
 -- Expectation: Equal
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.orders) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.orders) AS bronze_rows
 FROM silver.orders
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-order_id,
-COUNT(*) AS count
+	order_id,
+	COUNT(*) AS count
 FROM silver.orders
 GROUP BY order_id
 HAVING COUNT(*) > 1
@@ -160,16 +161,16 @@ WHERE order_estimated_delivery_date < CAST(order_purchase_timestamp AS DATE)
 -- Check Row Count
 -- Expectation: Equal
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.order_items) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.order_items) AS bronze_rows
 FROM silver.order_items
 
 -- Check for Duplicates or Nulls in Composed Key
 -- Expectation: No Results
 SELECT
-order_id,
-order_item_id,
-COUNT(*) AS count
+	order_id,
+	order_item_id,
+	COUNT(*) AS count
 FROM silver.order_items
 GROUP BY order_id, order_item_id
 HAVING COUNT(*) > 1
@@ -193,18 +194,18 @@ WHERE freight_value < 0
 -- silver.order_reviews
 -- =================================================================
 
--- Check Row Count
+-- Check Row Count (Duplicates removed)
 -- Expectation: silver 97,621 rows, bronze 99,224 rows
 SELECT
-COUNT(*) AS silver_rows,
-(SELECT COUNT(*) FROM bronze.order_reviews) AS bronze_rows
+	COUNT(*) AS silver_rows,
+	(SELECT COUNT(*) FROM bronze.order_reviews) AS bronze_rows
 FROM silver.order_reviews
 
 -- Check for Duplicates or Nulls in Primary Key
 -- Expectation: No Results
 SELECT
-review_id,
-COUNT(*) AS count
+	review_id,
+	COUNT(*) AS count
 FROM silver.order_reviews
 GROUP BY review_id
 HAVING COUNT(*) > 1
