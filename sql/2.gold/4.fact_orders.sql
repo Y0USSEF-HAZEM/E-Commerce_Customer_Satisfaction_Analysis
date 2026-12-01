@@ -18,10 +18,10 @@ SELECT
     ROUND(AVG(CAST(review_score AS DECIMAL(10,2))), 2) AS avg_review_score,
     MIN(review_score) AS min_review_score,
     MAX(review_score) AS max_review_score,
-    SUM(CASE
+    MAX(CASE
             WHEN review_score <= 2 THEN 1
             ELSE 0
-        END) AS low_rating_count,
+        END) AS is_low_rated,
     STRING_AGG(
         CAST(NULLIF(LTRIM(RTRIM(review_comment_title)), '') AS NVARCHAR(MAX)), N' | ' ) AS review
 FROM silver.order_reviews
@@ -47,14 +47,22 @@ SELECT
     O.order_delivered_customer_date AS actual_delivery_date,
     DATEDIFF(DAY, O.order_estimated_delivery_date, O.order_delivered_customer_date) AS delivery_variance_days,
     R.review_count,
-    R.avg_review_score,
+    CAST(R.avg_review_score AS INT) AS avg_review_score,
     R.min_review_score,
     R.max_review_score,
-    R.low_rating_count,
+    R.is_low_rated,
     R.review,
     I.item_count,
-    I.product_value,
-    I.freight_value
+    CAST(ROUND(CASE
+        WHEN YEAR(O.order_purchase_timestamp) = 2016 THEN I.product_value/3.25
+        WHEN YEAR(O.order_purchase_timestamp) = 2017 THEN I.product_value/3.20
+        WHEN YEAR(O.order_purchase_timestamp) = 2018 THEN I.product_value/3.61
+    END,2) AS DECIMAL(18, 2)) AS product_value,
+    CAST(ROUND(CASE
+        WHEN YEAR(O.order_purchase_timestamp) = 2016 THEN I.freight_value/3.25
+        WHEN YEAR(O.order_purchase_timestamp) = 2017 THEN I.freight_value/3.20
+        WHEN YEAR(O.order_purchase_timestamp) = 2018 THEN I.freight_value/3.61
+    END,2) AS DECIMAL(18, 2)) AS freight_value
 FROM silver.orders O
 LEFT JOIN review_cte R
 ON O.order_id = R.order_id

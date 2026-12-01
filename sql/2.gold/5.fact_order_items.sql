@@ -32,9 +32,21 @@ SELECT
     P.product_key,
     S.seller_key,
     I.shipping_limit_date,
-    I.price AS item_price,
-    I.freight_value AS item_freight_value,
-    I.price + I.freight_value AS line_total
+    CAST(ROUND(CASE
+        WHEN YEAR(O.order_purchase_timestamp) = 2016 THEN I.price/3.25
+        WHEN YEAR(O.order_purchase_timestamp) = 2017 THEN I.price/3.20
+        WHEN YEAR(O.order_purchase_timestamp) = 2018 THEN I.price/3.61
+    END,2) AS DECIMAL(18, 2)) AS item_price,
+    CAST(ROUND(CASE
+        WHEN YEAR(O.order_purchase_timestamp) = 2016 THEN I.freight_value/3.25
+        WHEN YEAR(O.order_purchase_timestamp) = 2017 THEN I.freight_value/3.20
+        WHEN YEAR(O.order_purchase_timestamp) = 2018 THEN I.freight_value/3.61
+    END,2) AS DECIMAL(18, 2)) AS item_freight_value,
+        CAST(ROUND(CASE
+        WHEN YEAR(O.order_purchase_timestamp) = 2016 THEN (I.price+I.freight_value)/3.25
+        WHEN YEAR(O.order_purchase_timestamp) = 2017 THEN (I.price+I.freight_value)/3.20
+        WHEN YEAR(O.order_purchase_timestamp) = 2018 THEN (I.price+I.freight_value)/3.61
+    END,2) AS DECIMAL(18, 2)) AS line_total
 FROM silver.order_items I
 LEFT JOIN silver.orders O
 ON I.order_id = O.order_id
