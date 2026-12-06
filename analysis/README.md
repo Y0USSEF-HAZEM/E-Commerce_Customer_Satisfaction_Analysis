@@ -1,4 +1,4 @@
-# E-Commerce Delivery & Customer Satisfaction Analysis
+# E-Commerce Customer Satisfaction Analysis
 
 This section contains four SQL analyses exploring delivery performance, its relationship with customer satisfaction, and the areas requiring operational attention.
 
