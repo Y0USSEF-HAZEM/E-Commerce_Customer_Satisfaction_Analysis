@@ -1,0 +1,11 @@
+
+# Local dataset files
+data/*.csv
+
+# Temporary and log files
+*.tmp
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
