@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Script: 0_load_silver.sql
+Script: 00_load_silver.sql
 Script Purpose:
     Creates the Silver tables and loads cleaned and transformed data
     from the Bronze layer.

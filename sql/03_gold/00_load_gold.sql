@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Script: 0_load_gold.sql
+Script: 00_load_gold.sql
 Script Purpose:
     Creates or updates the Gold views used for customer experience and
     order economics analysis.
