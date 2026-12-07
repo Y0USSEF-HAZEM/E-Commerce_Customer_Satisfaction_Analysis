@@ -2,10 +2,9 @@
 # Local dataset files
 data/*.csv
 
-# Temporary and log files
+# Temporary files
 *.tmp
 *.log
 
-# OS-generated files
-.DS_Store
+# Windows
 Thumbs.db

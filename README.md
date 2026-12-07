@@ -102,13 +102,13 @@ SP's low late-order rate and 8.3-day average delay made it a realistic benchmark
 
 ### Execution Order
 
-1. Run `sql/init_database.sql`.
-2. Run `sql/01_bronze/01_create_bronze_tables.sql`.
-3. Save the CSV files locally, update the paths in `sql/01_bronze/02_load_bronze.sql`, and execute it.
-4. Run the Silver load script in `sql/02_silver/00_load_silver.sql`.
-5. Run the Gold view creation script in `sql/03_gold/00_load_gold.sql`.
-6. Run the validation scripts in `sql/04_validation/`.
-7. Execute the analysis queries in `sql/05_analysis/`.
+1. Run `data_pipeline/init_database.sql`.
+2. Run `data_pipeline/01_bronze/01_create_bronze_tables.sql`.
+3. Save the CSV files locally, update `data_pipeline/01_bronze/02_load_bronze.sql` path, and execute it.
+4. Run the Silver load script in `data_pipeline/02_silver/00_load_silver.sql`.
+5. Run the Gold view creation script in `data_pipeline/03_gold/00_load_gold.sql`.
+6. Run the validation scripts in `validation/`.
+7. Execute the analysis queries in `analysis/`.
 
 **Note:** The SQL Server service account must have read access to the folder containing the CSV files.
 
