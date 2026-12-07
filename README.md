@@ -4,15 +4,15 @@
 
 ## Project Overview
 
-How much can delivery delays damage the customer experience, and where do they have the greatest impact?
+How can delivery delays be reduced to improve customer satisfaction?
 
-This project builds a Bronze-to-Gold SQL Server pipeline to clean and model the data, then analyze delivery delays and identify opportunities to improve customer satisfaction.
+This project follows the Medallion Architecture (Bronze → Silver → Gold) to clean and model the data, analyze delivery delays, and identify opportunities to improve customer satisfaction.
 
 ## At a Glance
 
-| 62% vs 9% Low Rating | 33%                              | 8 → 38 days          |
-| -------------------- | -------------------------------- | -------------------- |
-| Late vs On-time      | Late orders share of low ratings | Carrier transit time |
+| **62% vs 9%**           | **33%**          | **5×**               | **35%**                      |
+| ----------------------- | ---------------- | -------------------- | ---------------------------- |
+| Late vs On-time Ratings | Late Low Ratings | Carrier Transit Time | Potential Late-Day Reduction |
 
 ## Dataset & Scope
 
@@ -20,7 +20,7 @@ This project builds a Bronze-to-Gold SQL Server pipeline to clean and model the 
 | -----: | ----------: | ------: |
 | 99,441 |     112,650 |  99,224 |
 
-Brazilian e-commerce transactions covering 2016–2018. The analysis focuses on delivered orders with valid dates.
+E-commerce transactions covering 2016–2018. The analysis focuses on delivered orders with valid dates.
 
 ## Data Architecture
 
@@ -87,14 +87,14 @@ Five out of 27 states (**RJ, SP, BA, MG, and RS**) accounted for:
 - **70%** of late orders.
 - **74%** of all low-rated orders.
 
-SP's low late-order rate and 8.3-day average delay made it a realistic benchmark for other states.
+Local sellers supplied only 2%–13% of orders across priority markets, compared with 76% in SP, highlighting a major gap in local seller coverage.
 
 ## Business Opportunities
 
-| Recommended Action                                                                           | Potential Business Value                                                                                      |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Prioritize post-handoff monitoring, early delay detection, and proactive customer updates.   | **28% reduction in low-rated orders overall** if late orders matched the 9% on-time benchmark.                |
-| Use SP's performance as a benchmark to identify improvement opportunities in RJ, BA, and RS. | **35% reduction in late days (9,800 days)** if RJ, BA, and RS matched the average of 8.3 days per late order. |
+| Recommended Action                                                                               | Potential Business Value                                                                                  |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Prioritize early delay detection, post-handoff monitoring, and proactive customer communication. | **28% reduction in low-rated orders overall** if late orders achieved the 9% on-time benchmark.           |
+| Strengthen local seller coverage in RJ, BA, and RS to reduce dependence on cross-state sellers.  | **35% reduction in late days (9,800 days)** by bringing these markets down to SP's 8 late days per order. |
 
 ## How to Run
 
@@ -116,8 +116,8 @@ SP's low late-order rate and 8.3-day average delay made it a realistic benchmark
 
 - [Data Dictionary](docs/data_dictionary.md) — Gold views and column definitions.
 - [Metric Definitions](docs/metric_definitions.md) — Metric calculations and analytical rules.
-- [Analysis Scripts](sql/05_analysis/) — The four SQL analysis files.
-- [Validation Scripts](sql/04_validation/) — Silver and Gold validation checks.
+- [Analysis Scripts](analysis/) — The five SQL analysis files.
+- [Validation Scripts](validation/) — Silver and Gold validation checks.
 - [Brazilian E-Commerce Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) [Kaggle].
 
 ## About the Author

@@ -17,12 +17,8 @@
 --    accounted for 70% of late orders
 --    and 74% of low-rated orders.
 --
--- 2. SP had the most late and low-rated orders
---    (1,820 and 4,227), while RJ recorded
---    the most accumulated late days (20,216).
---
--- 3. SP averaged 8.3 late days per order, providing
---    a benchmark for improvement in RJ, BA and RS.
+-- 2. SP averaged 8.3 days of delay per late order,
+--    providing a benchmark for the priority markets.
 -- =====================================================
 
 SELECT
