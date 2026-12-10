@@ -87,7 +87,9 @@ Five out of 27 states (**RJ, SP, BA, MG, and RS**) accounted for:
 - **70%** of late orders.
 - **74%** of all low-rated orders.
 
-Local sellers supplied only 2%–13% of order items in four prior states, compared with 76% in SP, highlighting a major gap in local seller coverage.
+Local sellers supplied 2%–13% of order items across the four priority states outside SP, compared with 76% in SP. Three of those states had only 2%–8% coverage.
+
+Across RJ, BA, and RS, late orders averaged 13 days of delay per order, compared with 8.3 days in SP.
 
 ## Business Opportunities
 
