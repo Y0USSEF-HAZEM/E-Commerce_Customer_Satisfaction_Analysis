@@ -10,9 +10,9 @@ This project follows the Medallion Architecture (Bronze → Silver → Gold) to 
 
 ## At a Glance
 
-| **62% vs 9%**           | **33%**          | **5×**               | **35%**                      |
-| ----------------------- | ---------------- | -------------------- | ---------------------------- |
-| Late vs On-time Ratings | Late Low Ratings | Carrier Transit Time | Potential Late-Day Reduction |
+| **62% vs 9%**                | **33%**          | **5×**               | **35%**                      |
+| ---------------------------- | ---------------- | -------------------- | ---------------------------- |
+| Low-Ratings: Late vs On-Time | Late Low Ratings | Carrier Transit Time | Potential Late-Day Reduction |
 
 ## Dataset & Scope
 
@@ -87,14 +87,14 @@ Five out of 27 states (**RJ, SP, BA, MG, and RS**) accounted for:
 - **70%** of late orders.
 - **74%** of all low-rated orders.
 
-Local sellers supplied only 2%–13% of orders across priority markets, compared with 76% in SP, highlighting a major gap in local seller coverage.
+Local sellers supplied only 2%–13% of order items in four prior states, compared with 76% in SP, highlighting a major gap in local seller coverage.
 
 ## Business Opportunities
 
-| Recommended Action                                                                               | Potential Business Value                                                                                  |
-| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Prioritize early delay detection, post-handoff monitoring, and proactive customer communication. | **28% reduction in low-rated orders overall** if late orders achieved the 9% on-time benchmark.           |
-| Strengthen local seller coverage in RJ, BA, and RS to reduce dependence on cross-state sellers.  | **35% reduction in late days (9,800 days)** by bringing these markets down to SP's 8 late days per order. |
+| Recommended Action                                                                               | Potential Business Value                                                                           |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Prioritize early delay detection, post-handoff monitoring, and proactive customer communication. | **28% fewer low-rated orders** if late orders matched the 9% on-time/early benchmark.              |
+| Strengthen local seller coverage in RJ, BA, and RS to reduce dependence on cross-state sellers.  | **35% fewer late days (9,800 days)** if RJ, BA, and RS matched SP’s 8.3 days delay per late order. |
 
 ## How to Run
 

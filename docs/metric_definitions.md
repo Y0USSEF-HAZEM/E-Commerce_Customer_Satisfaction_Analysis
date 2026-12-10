@@ -20,14 +20,14 @@ Compares low-rating patterns between late and on-time/early delivered orders.
 - **On-time / Early:** Delivery variance is zero or negative.
 - **Late:** Delivery variance is positive.
 
-| Metric                    | Calculation                                 |
-| ------------------------- | ------------------------------------------- |
-| Eligible Orders           | Delivered orders with valid delivery dates. |
-| Reviewed Orders           | Eligible orders with review records.        |
-| Low-Rated Orders          | Reviewed orders flagged as low-rated.       |
-| Review Coverage           | Reviewed orders / Eligible orders × 100.    |
-| Low-Rating Rate           | Low-rated orders / Reviewed orders × 100.   |
-| Share of Low-Rated Orders | Low-rated orders / Reviewed orders × 100.   |
+| Metric                    | Calculation                                                     |
+| ------------------------- | --------------------------------------------------------------- |
+| Eligible Orders           | Delivered orders with valid delivery dates.                     |
+| Reviewed Orders           | Eligible orders with review records.                            |
+| Low-Rated Orders          | Reviewed orders flagged as low-rated.                           |
+| Review Coverage           | Reviewed orders / Eligible orders × 100.                        |
+| Low-Rating Rate           | Low-rated orders / Reviewed orders × 100.                       |
+| Share of Low-Rated Orders | Each segment's low-rated orders / Total low-rated orders × 100. |
 
 ## 2. Delivery Stage Analysis
 
